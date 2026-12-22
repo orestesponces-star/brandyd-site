@@ -1,0 +1,1822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Live on Whatnot | BrandYD</title>
+<meta name="description" content="Shop live, win big. Catch Goodbye Inventory and Beauty Blitz Wholesale live on Whatnot: real-time auctions on premium beauty, hundreds of weekly drops.">
+<link rel="canonical" href="https://brandyd.com/whatnot/">
+<meta property="og:title" content="Shop Live on Whatnot | BrandYD">
+<meta property="og:description" content="Every show is different. Every deal disappears. Don't miss your moment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brandyd.com/whatnot/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Ancizar+Sans:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#151515;--mute:#6f6a66;--line:#e8e3dd;--card:#f5f2ee;--beige:#efe7dd;--accent:#a8805f;--w:1440px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:#fafaf8;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+
+/* barra de anuncio + cabecera de BrandYD (igual que la portada) */
+.ann{background:var(--beige);overflow:hidden;white-space:nowrap;font-size:12px;letter-spacing:.06em;height:34px;display:flex;align-items:center}
+.ann .track{display:inline-flex;gap:64px;animation:mq 38s linear infinite;padding-left:64px}
+@keyframes mq{to{transform:translateX(-50%)}}
+#hdr{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);transition:box-shadow .3s}
+#hdr.sc{box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.hl,.hr{display:flex;gap:18px;align-items:center}.hr{justify-content:flex-end}
+.ico{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.4;display:block}
+.logo{font-weight:300;letter-spacing:.42em;font-size:22px;text-transform:uppercase;padding-left:.42em}
+nav.main{display:flex;justify-content:center;gap:34px;height:44px;align-items:center}
+nav.main a{font-size:13px;letter-spacing:.04em;position:relative}
+nav.main a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:.3s}
+nav.main a:hover:after,nav.main a.on:after{right:0}
+.menu-btn{display:none}
+.livebtn{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.livebtn i{width:7px;height:7px;border-radius:50%;background:#db1616;animation:lv 1.5s ease-in-out infinite}
+@keyframes lv{50%{opacity:.4;transform:scale(.8)}}
+.livebtn .lv-s{display:none}
+
+/* pie de BrandYD */
+footer.site{background:var(--ink);color:#d9d4cf;padding:72px 0 34px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+footer.site .logo{color:#fff;padding-left:0}
+footer.site p{line-height:1.8;margin-top:18px;max-width:340px;color:#a9a39d}
+footer.site h5{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#fff;font-weight:500;margin-bottom:18px}
+footer.site li{list-style:none;margin-bottom:10px}
+footer.site li a:hover{color:#fff}
+.fbot{border-top:1px solid #2c2c2c;margin-top:54px;padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#8a847e;font-size:12px}
+
+/* menú del móvil */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+body.menu .ov{opacity:1;pointer-events:auto}
+.mnav{position:fixed;top:0;left:0;bottom:0;width:min(360px,88%);background:#fff;z-index:90;transform:translateX(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);padding:24px;display:flex;flex-direction:column;gap:6px}
+body.menu .mnav{transform:none}
+.mnav a{font-size:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+
+@media (max-width:1000px){nav.main{display:none}.menu-btn{display:block}.fgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.wrap{padding:0 16px}.logo{font-size:17px;letter-spacing:.32em}.fgrid{grid-template-columns:1fr}.livebtn .lv-l{display:none}.livebtn .lv-s{display:inline}}
+
+/* base que la página de Whatnot recibía del tema de GBI (fuentes, radios, sombras) */
+.wn{font-family:"DM Sans",system-ui,-apple-system,sans-serif;color:#1a1a1a;line-height:1.5;background:#fafaf8;
+  --font-display:"Ancizar Sans",Georgia,"Times New Roman",serif;
+  --font-heading:"Ancizar Sans",system-ui,-apple-system,sans-serif;
+  --font-primary-family:"DM Sans",sans-serif;
+  --color-live:#FF4444;--r-container:24px;--r-phone-frame:44px;--r-phone-screen:36px;--r-pill:999px;
+  --shadow-2:0 12px 32px -12px rgba(0,0,0,0.08), 0 4px 12px -4px rgba(0,0,0,0.04);
+  --shadow-3:0 30px 60px -20px rgba(0,0,0,0.2), 0 15px 30px -10px rgba(0,0,0,0.1)}
+:where(.wn) :where(h1,h2,h3,h4){font-size:inherit;font-weight:inherit}
+:where(.wn) :where(img,svg,video){display:block;vertical-align:middle}
+:where(.wn) :where(img,video){max-width:100%;height:auto}
+:where(.wn) *,:where(.wn) *::before,:where(.wn) *::after{border:0 solid}
+
+/* ===== página de Whatnot (estilos originales de GBI) ===== */
+
+  .whatnot-hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--wh-bg, #FAFAF8);
+    color: var(--wh-text, #1A1008);
+    overflow: hidden;
+    padding: 80px 24px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    /* Pull hero up so the framer-nav floats over it (matches Framer) */
+    margin-top: -128px;
+    padding-top: 160px;
+  }
+  @media (max-width: 900px) {
+    .whatnot-hero { margin-top: -72px; padding-top: 100px; }
+  }
+
+  /* ── 3D RING CAROUSEL ── */
+  .whatnot-hero__ring {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    pointer-events: none;
+  }
+
+  .whatnot-hero__ring-stage {
+    position: relative;
+    width: 226px;
+    height: 452px;
+    transform-style: preserve-3d;
+    transform: rotateX(18deg) rotateY(0);
+    animation: whatnot-ring-rotate 30s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes whatnot-ring-rotate {
+    from { transform: rotateX(18deg) rotateY(0); }
+    to   { transform: rotateX(18deg) rotateY(360deg); }
+  }
+
+  .whatnot-hero__ring-item {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(var(--angle, 0deg)) translateZ(400px);
+    transform-style: preserve-3d;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    box-shadow:
+      0 30px 60px -15px rgba(0, 0, 0, 0.3),
+      0 12px 24px -8px rgba(0, 0, 0, 0.15);
+    opacity: 0.95;
+  }
+
+  .whatnot-hero__ring-item video,
+  .whatnot-hero__ring-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── INFO PANEL ── */
+  .whatnot-hero__info {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 720px;
+    padding: 60px 24px;
+    /* Force own stacking context above 3D-transformed ring children */
+    transform: translate3d(0, 0, 1px);
+    isolation: isolate;
+  }
+
+  /* Subtle scrim behind text so the rotating ring stays readable */
+  .whatnot-hero__info::before {
+    content: '';
+    position: absolute;
+    inset: -20px -20px;
+    background: radial-gradient(ellipse at center, var(--wh-bg, #FAFAF8) 0%, color-mix(in srgb, var(--wh-bg, #FAFAF8) 85%, transparent) 55%, transparent 85%);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 32px;
+  }
+
+  /* LIVE strip — repeating text + center pill */
+  .whatnot-hero__live-strip {
+    position: relative;
+    height: 28px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    --gx: 50%;
+    --gy: 50%;
+  }
+
+  .whatnot-hero__live-track {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--wh-live, #DB1616);
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    animation: whatnot-live-scroll 24s linear infinite;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  /* Bright glow copy revealed only inside mouse-following radial mask */
+  .whatnot-hero__live-track--glow {
+    opacity: 1;
+    color: var(--wh-live, #DB1616);
+    text-shadow:
+      0 0 6px rgba(255, 80, 80, 0.95),
+      0 0 14px rgba(219, 22, 22, 0.85),
+      0 0 28px rgba(219, 22, 22, 0.6);
+    -webkit-mask-image: radial-gradient(circle 140px at var(--gx) var(--gy), #000 0%, rgba(0,0,0,0.7) 35%, transparent 70%);
+    mask-image: radial-gradient(circle 140px at var(--gx) var(--gy), #000 0%, rgba(0,0,0,0.7) 35%, transparent 70%);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .whatnot-hero__live-track span {
+    margin: 0 14px;
+    text-shadow: 0 0 8px rgba(250, 187, 187, 0.6);
+  }
+
+  .whatnot-hero__live-track--glow span {
+    text-shadow: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatnot-hero__live-track--glow { display: none; }
+    .whatnot-hero__live-track { animation: none; opacity: 0.7; }
+  }
+
+  @media (hover: none) {
+    .whatnot-hero__live-track--glow { display: none; }
+  }
+
+  @keyframes whatnot-live-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .whatnot-hero__live-pill {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--r-pill, 999px);
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--wh-live, #DB1616);
+    box-shadow: 0 4px 16px -6px rgba(0,0,0,0.2);
+    text-transform: uppercase;
+  }
+
+  .whatnot-hero__live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wh-live, #DB1616);
+    animation: whatnot-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes whatnot-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .whatnot-hero__title {
+    font-family: var(--font-display, "Source Serif 4"), Georgia, serif;
+    font-size: clamp(38px, 6vw, 80px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--wh-text, #1A1008);
+    margin: 0 0 18px;
+  }
+
+  .whatnot-hero__subtitle {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: clamp(14px, 1.4vw, 17px);
+    line-height: 1.55;
+    color: var(--wh-text, #1A1008);
+    opacity: 0.7;
+    margin: 0 auto 44px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+
+  .whatnot-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto 44px;
+  }
+
+  .whatnot-hero__stat {
+    padding: 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .whatnot-hero__stat-value {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--wh-text, #1A1008);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .whatnot-hero__stat-label {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wh-text, #1A1008);
+    opacity: 0.65;
+    text-align: center;
+  }
+
+  .whatnot-hero__ctas {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .whatnot-hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    background: var(--wh-cta-bg, #1A1008);
+    color: var(--wh-cta-color, #FAFAF8);
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--r-pill, 999px);
+    text-decoration: none;
+    box-shadow: 0 12px 32px -12px rgba(0,0,0,0.4);
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .whatnot-hero__cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  }
+
+  .whatnot-hero__cta-icon {
+    flex: 0 0 20px;
+  }
+
+  @media (max-width: 767px) {
+    .whatnot-hero {
+      padding: 80px 20px;
+      min-height: 700px;
+    }
+    .whatnot-hero__ring-stage {
+      transform: rotateX(14deg) rotateY(0);
+      animation-duration: 40s;
+    }
+    .whatnot-hero__ring-item {
+      transform: rotateY(var(--angle, 0deg)) translateZ(280px);
+      width: 160px;
+      height: 320px;
+      inset: auto;
+      left: 50%;
+      top: 50%;
+      margin-left: -80px;
+      margin-top: -160px;
+    }
+    .whatnot-hero__info { padding: 30px 0; }
+    .whatnot-hero__stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .whatnot-hero__stat-value { font-size: 22px; }
+    .whatnot-hero__cta { padding: 12px 18px; font-size: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .whatnot-hero__ring-stage { animation: none; transform: rotateX(18deg) rotateY(45deg); }
+    .whatnot-hero__live-track { animation: none; }
+    .whatnot-hero__live-dot { animation: none; }
+  }
+
+
+  .explanatory-journey {
+    position: relative;
+    background: var(--ej-bg, #FAFAF8);
+    color: var(--ej-text, #1A1008);
+    padding: 96px 24px;
+  }
+
+  .explanatory-journey__header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 80px;
+  }
+
+  .explanatory-journey__eyebrow {
+    font-family: var(--font-heading, "Ancizar Sans"), system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ej-accent, #C9A84C);
+    margin: 0 0 16px;
+  }
+
+  .explanatory-journey__title {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    color: var(--ej-text, #1A1008);
+    margin: 0 0 16px;
+  }
+
+  .explanatory-journey__intro {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.5;
+    font-weight: 300;
+    color: var(--ej-text, #1A1008);
+    opacity: 0.7;
+    margin: 0;
+  }
+
+  .explanatory-journey__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 320px) 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .explanatory-journey__phone-wrap {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+    display: flex;
+    justify-content: center;
+    perspective: 1200px;
+  }
+
+  .explanatory-journey__phone {
+    position: relative;
+    width: 280px;
+    aspect-ratio: 9 / 19;
+    background: var(--ej-phone-frame, #1A1008);
+    border-radius: var(--r-phone-frame, 44px);
+    padding: 10px;
+    box-shadow:
+      0 40px 80px -20px rgba(0,0,0,0.3),
+      inset 0 0 0 2px rgba(255,255,255,0.04);
+    transform-style: preserve-3d;
+    transition: transform 60ms ease-out;
+    will-change: transform;
+  }
+
+  .explanatory-journey__phone-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--r-phone-screen, 36px);
+    overflow: hidden;
+    background: #F5EFE6;
+    position: relative;
+  }
+
+  .explanatory-journey__phone-step {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .explanatory-journey__phone-step.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .explanatory-journey__phone-step img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .explanatory-journey__phone-step-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(26,16,8,0.3);
+  }
+
+  .explanatory-journey__phone-notch {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 28px;
+    background: var(--ej-phone-frame, #1A1008);
+    border-radius: 999px;
+    z-index: 2;
+  }
+
+  .explanatory-journey__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .explanatory-journey__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+    min-height: 200px;
+    opacity: 0.35;
+    transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .explanatory-journey__step.is-active {
+    opacity: 1;
+  }
+
+  .explanatory-journey__step-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ej-accent, #C9A84C);
+    color: var(--ej-bg, #FAFAF8);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    flex: 0 0 48px;
+  }
+
+  .explanatory-journey__step-eyebrow {
+    font-family: var(--font-heading, "Ancizar Sans"), system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ej-accent, #C9A84C);
+    margin: 8px 0 8px;
+  }
+
+  .explanatory-journey__step-title {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    margin: 0 0 12px;
+    color: var(--ej-text, #1A1008);
+  }
+
+  .explanatory-journey__step-description {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 300;
+    color: var(--ej-text, #1A1008);
+    opacity: 0.75;
+    margin: 0 0 16px;
+  }
+
+  .explanatory-journey__step-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(201, 168, 76, 0.1);
+    border-radius: var(--r-pill, 999px);
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+  }
+
+  .explanatory-journey__step-stat strong {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ej-accent, #C9A84C);
+  }
+
+  .explanatory-journey__step-stat span {
+    font-size: 12px;
+    color: var(--ej-text, #1A1008);
+    opacity: 0.7;
+  }
+
+  /* ── iPHONE OVERLAYS — matches Framer TSX (Pulse Ring / Floating Badge / LiveBadge / PriceTag / TrustSeal) ── */
+  .ej-overlay {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .explanatory-journey__phone-step.is-active .ej-overlay { opacity: 1; }
+
+  /* Pulse ring (expanding 2.5s) */
+  .ej-pulse-ring {
+    left: var(--ring-x);
+    top: var(--ring-y);
+    width: var(--ring-size, 70px);
+    height: var(--ring-size, 70px);
+    margin-left: calc(var(--ring-size, 70px) / -2);
+    margin-top: calc(var(--ring-size, 70px) / -2);
+  }
+  .ej-pulse-ring__circle {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--ring-color, #C9A84C);
+  }
+  .explanatory-journey__phone-step.is-active .ej-pulse-ring__circle {
+    animation: ej-pulse-ring 2.5s ease-out infinite;
+  }
+  .explanatory-journey__phone-step.is-active .ej-pulse-ring__circle--delay {
+    animation-delay: 1.25s;
+  }
+  @keyframes ej-pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  /* Floating badge (glass pill with stats) */
+  .ej-floating-badge {
+    left: var(--badge-x);
+    top: var(--badge-y);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 12px;
+    padding: 8px 12px;
+    box-shadow:
+      0 12px 32px -8px rgba(0,0,0,0.25),
+      0 4px 12px -4px rgba(0,0,0,0.15),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 11px;
+    color: #1A1008;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateY(8px) scale(0.95);
+  }
+  .explanatory-journey__phone-step.is-active .ej-floating-badge {
+    transform: translateY(0) scale(1);
+    animation: ej-float-badge 4s ease-in-out 0.3s infinite;
+  }
+  @keyframes ej-float-badge {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-3px) scale(1); }
+  }
+  .ej-badge-star { color: #C9A84C; font-size: 13px; }
+  .ej-badge-num { font-weight: 700; }
+  .ej-badge-dot { opacity: 0.4; font-size: 9px; }
+  .ej-badge-sub { opacity: 0.6; font-size: 10px; }
+  .ej-badge-big { font-size: 14px; font-weight: 700; }
+  .ej-badge-sub-cap { opacity: 0.6; font-size: 9px; font-weight: 500; letter-spacing: 0.1em; }
+
+  /* Live badge (red gradient with pulsing dot) */
+  .ej-live-badge {
+    left: var(--badge-x);
+    top: var(--badge-y);
+    background: linear-gradient(135deg, #FF4444 0%, #CC2222 100%);
+    border-radius: 8px;
+    padding: 5px 10px;
+    box-shadow: 0 8px 24px -4px rgba(255, 68, 68, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 10px;
+    color: #FFF;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: translateY(-8px) scale(0.95);
+  }
+  .explanatory-journey__phone-step.is-active .ej-live-badge {
+    transform: translateY(0) scale(1);
+  }
+  .ej-live-badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFF;
+  }
+  .explanatory-journey__phone-step.is-active .ej-live-badge__dot {
+    animation: ej-live-pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes ej-live-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  /* Price tag (gold gradient, rotated) */
+  .ej-price-tag {
+    left: var(--badge-x);
+    top: var(--badge-y);
+    background: linear-gradient(135deg, #C9A84C 0%, #B8973C 100%);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow:
+      0 16px 40px -10px rgba(201, 168, 76, 0.5),
+      0 8px 16px -4px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+    transform: translateY(20px) scale(0.9) rotate(-3deg);
+    color: #1A1008;
+  }
+  .explanatory-journey__phone-step.is-active .ej-price-tag {
+    transform: translateY(0) scale(1) rotate(-3deg);
+    animation: ej-float-badge-rot 4s ease-in-out 0.4s infinite;
+  }
+  @keyframes ej-float-badge-rot {
+    0%, 100% { transform: translateY(0) scale(1) rotate(-3deg); }
+    50% { transform: translateY(-3px) scale(1) rotate(-3deg); }
+  }
+  .ej-price-tag__price {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .ej-price-tag__suffix {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  /* Trust seal (white circle with rating) */
+  .ej-trust-seal {
+    left: var(--badge-x);
+    top: var(--badge-y);
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #F5EFE6 0%, #FFFFFF 100%);
+    border: 1.5px solid #C9A84C;
+    box-shadow:
+      0 16px 40px -10px rgba(201, 168, 76, 0.4),
+      0 8px 16px -4px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #1A1008;
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    transform: translateY(8px) scale(0.85) rotate(-8deg);
+  }
+  .explanatory-journey__phone-step.is-active .ej-trust-seal {
+    transform: translateY(0) scale(1) rotate(-8deg);
+  }
+  .ej-trust-seal__num {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .ej-trust-seal__count {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-top: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .ej-trust-seal__label {
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+    margin-top: 1px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ej-pulse-ring__circle,
+    .ej-live-badge__dot,
+    .ej-floating-badge,
+    .ej-price-tag { animation: none !important; }
+  }
+
+  .explanatory-journey__dots {
+    display: none;
+    margin-top: 16px;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .explanatory-journey__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(26, 16, 8, 0.2);
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s ease;
+  }
+
+  .explanatory-journey__dot.is-active {
+    width: 28px;
+    background: var(--ej-accent, #C9A84C);
+  }
+
+  /* Step thumbnails — desktop hides them, mobile shows them in place of the sticky phone */
+  .explanatory-journey__step-thumb { display: none; }
+
+  @media (max-width: 767px) {
+    /* On phones the sticky-phone + IntersectionObserver pattern fails:
+       the phone visually occludes the trigger band, so the active-step
+       swap happens behind the phone and the user only ever sees step 1.
+       Mobile gets a simple vertical narrative instead — each step is a
+       self-contained card with its own screenshot above the text. */
+    .explanatory-journey { padding: 60px 20px; }
+    .explanatory-journey__header { margin-bottom: 32px; }
+    .explanatory-journey__title { font-size: 26px; line-height: 1.15; }
+    .explanatory-journey__intro { font-size: 14px; }
+
+    .explanatory-journey__inner {
+      display: block;
+      position: relative;
+    }
+    /* Kill the sticky desktop phone on mobile */
+    .explanatory-journey__phone-wrap { display: none; }
+
+    .explanatory-journey__steps {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+    .explanatory-journey__step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: auto;
+      opacity: 1;
+      padding: 0;
+      gap: 20px;
+      grid-template-columns: none;
+    }
+
+    .explanatory-journey__step-thumb {
+      display: block;
+      width: 220px;
+      aspect-ratio: 9 / 19;
+      border-radius: 32px;
+      overflow: hidden;
+      background: var(--ej-phone-frame, #1A1008);
+      padding: 8px;
+      box-shadow:
+        0 32px 48px -20px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .explanatory-journey__step-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+    }
+
+    .explanatory-journey__step-number {
+      width: 40px;
+      height: 40px;
+      font-size: 14px;
+    }
+    .explanatory-journey__step-body {
+      text-align: center;
+      max-width: 340px;
+    }
+    .explanatory-journey__step-eyebrow { margin-top: 0; }
+    .explanatory-journey__step-title { font-size: 26px; line-height: 1.15; }
+    .explanatory-journey__step-description {
+      font-size: 14px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .explanatory-journey__step-stat strong { font-size: 22px; }
+    .explanatory-journey__step-stat {
+      justify-content: center;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 900px) {
+    .explanatory-journey { padding: 64px 24px; }
+    .explanatory-journey__inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .explanatory-journey__phone-wrap {
+      position: relative;
+      top: auto;
+    }
+    .explanatory-journey__phone { width: 240px; }
+    .explanatory-journey__steps { gap: 40px; }
+    .explanatory-journey__step { opacity: 1; min-height: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .explanatory-journey__phone,
+    .explanatory-journey__phone-step,
+    .explanatory-journey__step { transition: none; transform: none; opacity: 1; }
+    .explanatory-journey__phone-step:not(.is-active) { display: none; }
+  }
+
+
+  .live-schedule {
+    position: relative;
+    background: var(--ls-bg, #F5EFE6);
+    color: var(--ls-text, #1A1008);
+    padding: 96px 24px;
+  }
+
+  .live-schedule__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .live-schedule__header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 64px;
+  }
+
+  .live-schedule__eyebrow {
+    font-family: var(--font-heading, "Ancizar Sans"), system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ls-accent, #C9A84C);
+    margin: 0 0 16px;
+  }
+
+  .live-schedule__title {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 400;
+    color: var(--ls-text, #1A1008);
+    margin: 0 0 16px;
+  }
+
+  .live-schedule__subtitle {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: clamp(15px, 1.4vw, 18px);
+    line-height: 1.5;
+    font-weight: 300;
+    color: var(--ls-text, #1A1008);
+    opacity: 0.7;
+    margin: 0;
+  }
+
+  .live-schedule__cards {
+    display: grid;
+    gap: 24px;
+    perspective: 1200px;
+  }
+
+  .live-schedule__cards--cols-1 { grid-template-columns: minmax(0, 480px); justify-content: center; }
+  .live-schedule__cards--cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .live-schedule__card {
+    position: relative;
+    background: var(--ls-card, rgba(255,255,255,0.85));
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: var(--r-container, 24px);
+    padding: 32px;
+    transform-style: preserve-3d;
+    transition: transform 60ms ease-out, box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-2, 0 12px 32px -12px rgba(0,0,0,0.08));
+    will-change: transform;
+  }
+
+  .live-schedule__card.is-live {
+    box-shadow:
+      0 0 0 2px var(--color-live, #FF4444),
+      var(--shadow-3, 0 30px 60px -20px rgba(0,0,0,0.15));
+    animation: live-schedule-border-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes live-schedule-border-pulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(255,68,68,1), var(--shadow-3, 0 30px 60px -20px rgba(0,0,0,0.15)); }
+    50% { box-shadow: 0 0 0 2px rgba(255,68,68,0.4), var(--shadow-3, 0 30px 60px -20px rgba(0,0,0,0.15)); }
+  }
+
+  .live-schedule__card-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+  }
+
+  .live-schedule__channel-logo,
+  .live-schedule__channel-initials {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    transition: box-shadow 0.4s ease;
+  }
+
+  .live-schedule__channel-logo { object-fit: cover; }
+
+  .live-schedule__channel-initials {
+    background: var(--ls-accent, #C9A84C);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .live-schedule__card:hover .live-schedule__channel-logo,
+  .live-schedule__card:hover .live-schedule__channel-initials {
+    box-shadow: 0 0 24px var(--ls-accent, #C9A84C);
+  }
+
+  .live-schedule__channel-name {
+    font-family: var(--font-display, "Ancizar Sans"), Georgia, serif;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    margin: 0 0 4px;
+  }
+
+  .live-schedule__channel-handle {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 13px;
+    color: var(--ls-text, #1A1008);
+    opacity: 0.6;
+  }
+
+  .live-schedule__channel-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    color: var(--ls-accent, #C9A84C);
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .live-schedule__channel-rating span {
+    color: var(--ls-text, #1A1008);
+    opacity: 0.7;
+    margin-left: 4px;
+  }
+
+  .live-schedule__channel-followers {
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 12px;
+    color: var(--ls-text, #1A1008);
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+
+  .live-schedule__live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--color-live, #FF4444);
+    color: #FFFFFF;
+    border-radius: var(--r-pill, 999px);
+    font-family: var(--font-heading, "Ancizar Sans"), system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    align-self: start;
+  }
+
+  .live-schedule__live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    animation: live-schedule-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes live-schedule-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .live-schedule__schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(26, 16, 8, 0.08);
+    border-bottom: 1px solid rgba(26, 16, 8, 0.08);
+    margin-bottom: 20px;
+  }
+
+  .live-schedule__row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 13px;
+  }
+
+  .live-schedule__row-icon {
+    color: var(--ls-accent, #C9A84C);
+    display: inline-flex;
+  }
+
+  .live-schedule__row-day {
+    font-weight: 600;
+    color: var(--ls-text, #1A1008);
+  }
+
+  .live-schedule__row-time {
+    font-weight: 400;
+    color: var(--ls-text, #1A1008);
+    opacity: 0.7;
+  }
+
+  .live-schedule__watch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--ls-text, #1A1008);
+    color: var(--ls-card, #FFFFFF);
+    border-radius: var(--r-pill, 999px);
+    font-family: var(--font-primary-family, "DM Sans"), system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .live-schedule__watch:hover {
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 767px) {
+    .live-schedule { padding: 64px 20px; }
+    .live-schedule__cards {
+      gap: 16px;
+    }
+    .live-schedule__cards--cols-2 { grid-template-columns: 1fr; }
+    .live-schedule__card { padding: 24px; }
+    .live-schedule__card-header { gap: 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-schedule__card,
+    .live-schedule__watch:hover { transform: none; }
+    .live-schedule__live-dot,
+    .live-schedule__card.is-live { animation: none; }
+  }
+
+/* ===== ajustes para BrandYD ===== */
+.whatnot-hero{margin-top:0;padding-top:80px;min-height:calc(100svh - 147px)}
+@media (max-width:1000px){.whatnot-hero{min-height:calc(100svh - 103px)}}
+@media (max-width:900px){.whatnot-hero{margin-top:0;padding-top:80px}}
+@media (max-width:767px){.whatnot-hero{min-height:700px}}
+.explanatory-journey__phone-wrap{top:140px}
+@media (max-width:1000px){.explanatory-journey__phone-wrap{top:96px}}
+</style>
+</head>
+<body>
+
+<div class="ann"><div class="track" id="annT"></div></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <div class="hbar">
+      <div class="hl"><button class="menu-btn" aria-label="Menu" data-menu="open"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+      <a href="/" class="logo">BrandYD</a>
+      <div class="hr"><a class="livebtn" href="https://whatnot.com/user/beautyblitzwholesale" target="_blank" rel="noopener noreferrer"><i></i><span class="lv-l">Watch live</span><span class="lv-s">Live</span></a></div>
+    </div>
+    <nav class="main"><a href="/#brands">Shop by Brand</a><a href="/#shop">Bestsellers</a><a href="/#favs">Favorites</a><a href="/whatnot/" class="on" aria-current="page">Live on Whatnot</a><a href="/#partner">Wholesale</a><a href="/#partner">Contact</a></nav>
+  </div>
+</header>
+
+<div class="mnav">
+  <button data-menu="close" aria-label="Close" style="align-self:flex-end"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="/#brands">Shop by Brand</a><a href="/#shop">Bestsellers</a><a href="/#favs">Favorites</a><a href="/whatnot/" class="on" aria-current="page">Live on Whatnot</a><a href="/#partner">Wholesale</a><a href="/#partner">Contact</a>
+</div>
+<div class="ov" data-menu="close"></div>
+
+<main class="wn">
+<section id="shopify-section-template--21539786522839__whatnot_hero" class="shopify-section section-whatnot-hero"><section
+  class="whatnot-hero"
+  id="whatnot-hero-template--21539786522839__whatnot_hero"
+  style="
+    --wh-bg: #fafaf8;
+    --wh-text: #1a1008;
+    --wh-accent: #c9a84c;
+    --wh-live: #db1616;
+    --wh-cta-bg: #1a1008;
+    --wh-cta-color: #fafaf8;
+  "
+><div class="whatnot-hero__ring" aria-hidden="true">
+    <div class="whatnot-hero__ring-stage" data-ring-stage><div
+          class="whatnot-hero__ring-item"
+          style="--angle: 0.0deg;"
+          
+        ><video
+              src="phone-2.mp4"
+              autoplay muted loop playsinline preload="metadata"
+            ></video></div><div
+          class="whatnot-hero__ring-item"
+          style="--angle: 60.0deg;"
+          
+        ><video
+              src="phone-3.mp4"
+              autoplay muted loop playsinline preload="metadata"
+            ></video></div><div
+          class="whatnot-hero__ring-item"
+          style="--angle: 120.0deg;"
+          
+        ><video
+              src="phone-5.mp4"
+              autoplay muted loop playsinline preload="metadata"
+            ></video></div><div
+          class="whatnot-hero__ring-item"
+          style="--angle: 180.0deg;"
+          
+        ><video
+              src="phone-2.mp4"
+              autoplay muted loop playsinline preload="metadata"
+            ></video></div><div
+          class="whatnot-hero__ring-item"
+          style="--angle: 240.0deg;"
+          
+        ><video
+              src="phone-3.mp4"
+              autoplay muted loop playsinline preload="metadata"
+            ></video></div><div
+          class="whatnot-hero__ring-item"
+          style="--angle: 300.0deg;"
+          
+        ><video
+              src="phone-5.mp4"
+              autoplay muted loop playsinline preload="metadata"
+            ></video></div></div>
+  </div><div class="whatnot-hero__info"><div class="whatnot-hero__live-strip" data-enter data-enter-from="up" data-enter-delay="100" data-mouse-glow><div class="whatnot-hero__live-track" aria-hidden="true"><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span></div><div class="whatnot-hero__live-track whatnot-hero__live-track--glow" aria-hidden="true"><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span><span>LIVE NOW</span></div>
+        <span class="whatnot-hero__live-pill">
+          <span class="whatnot-hero__live-dot"></span>
+          LIVE
+        </span>
+      </div><h1 class="whatnot-hero__title" data-enter data-enter-from="up" data-enter-delay="300">Shop Live · Win Big</h1><p class="whatnot-hero__subtitle" data-enter data-enter-from="up" data-enter-delay="500" data-enter-distance="12">Every show is different. Every deal disappears. Don&#39;t miss your moment.</p><div class="whatnot-hero__stats"><div class="whatnot-hero__stat" data-enter data-enter-from="up" data-enter-delay="700" data-enter-distance="14">
+            <strong
+              class="whatnot-hero__stat-value"
+              data-counter="10"
+              data-counter-prefix=""
+              data-counter-suffix="M+"
+            >0M+</strong>
+            <span class="whatnot-hero__stat-label">Items Sold</span>
+          </div><div class="whatnot-hero__stat" data-enter data-enter-from="up" data-enter-delay="800" data-enter-distance="14">
+            <strong
+              class="whatnot-hero__stat-value"
+              data-counter="546"
+              data-counter-prefix=""
+              data-counter-suffix="K+"
+            >0K+</strong>
+            <span class="whatnot-hero__stat-label">Followers</span>
+          </div><div class="whatnot-hero__stat" data-enter data-enter-from="up" data-enter-delay="900" data-enter-distance="14">
+            <strong
+              class="whatnot-hero__stat-value"
+              data-counter="4.9"
+              data-counter-prefix=""
+              data-counter-suffix="★"
+            >0★</strong>
+            <span class="whatnot-hero__stat-label">Seller Rating</span>
+          </div><div class="whatnot-hero__stat" data-enter data-enter-from="up" data-enter-delay="1000" data-enter-distance="14">
+            <strong
+              class="whatnot-hero__stat-value"
+              data-counter="185"
+              data-counter-prefix=""
+              data-counter-suffix="K+"
+            >0K+</strong>
+            <span class="whatnot-hero__stat-label">Reviews</span>
+          </div></div>
+
+    <div class="whatnot-hero__ctas" data-enter data-enter-from="overshoot" data-enter-delay="1000"><a href="https://whatnot.com/user/goodbyeinventory" class="whatnot-hero__cta" target="_blank" rel="noopener noreferrer">
+          <svg class="whatnot-hero__cta-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <defs>
+              <linearGradient id="wh-grad-1-template--21539786522839__whatnot_hero" x1="20" y1="0" x2="0" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFE187"/>
+                <stop offset="1" stop-color="#000"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM8 13.5V6.5C8 6.40714 8.02586 6.31612 8.07467 6.23713C8.12349 6.15815 8.19334 6.09431 8.27639 6.05279C8.35945 6.01126 8.45242 5.99368 8.5449 6.00202C8.63738 6.01036 8.72572 6.04429 8.8 6.1L13.47 9.6C13.74 9.8 13.74 10.2 13.47 10.4L8.8 13.9C8.72572 13.9557 8.63738 13.9896 8.5449 13.998C8.45242 14.0063 8.35945 13.9887 8.27639 13.9472C8.19334 13.9057 8.12349 13.8419 8.07467 13.7629C8.02586 13.6839 8 13.5929 8 13.5Z" fill="url(#wh-grad-1-template--21539786522839__whatnot_hero)"/>
+          </svg>
+          Goodbye Inventory
+        </a><a href="https://whatnot.com/user/beautyblitzwholesale" class="whatnot-hero__cta" target="_blank" rel="noopener noreferrer">
+          <svg class="whatnot-hero__cta-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <defs>
+              <linearGradient id="wh-grad-2-template--21539786522839__whatnot_hero" x1="20" y1="0" x2="0" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFE187"/>
+                <stop offset="1" stop-color="#000"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM8 13.5V6.5C8 6.40714 8.02586 6.31612 8.07467 6.23713C8.12349 6.15815 8.19334 6.09431 8.27639 6.05279C8.35945 6.01126 8.45242 5.99368 8.5449 6.00202C8.63738 6.01036 8.72572 6.04429 8.8 6.1L13.47 9.6C13.74 9.8 13.74 10.2 13.47 10.4L8.8 13.9C8.72572 13.9557 8.63738 13.9896 8.5449 13.998C8.45242 14.0063 8.35945 13.9887 8.27639 13.9472C8.19334 13.9057 8.12349 13.8419 8.07467 13.7629C8.02586 13.6839 8 13.5929 8 13.5Z" fill="url(#wh-grad-2-template--21539786522839__whatnot_hero)"/>
+          </svg>
+          BeautyBlitz
+        </a></div>
+  </div>
+</section>
+
+
+
+
+
+
+</section><section id="shopify-section-template--21539786522839__explanatory_journey" class="shopify-section section-explanatory-journey"><section
+  class="explanatory-journey"
+  style="
+    --ej-bg: #fafaf8;
+    --ej-text: #1a1008;
+    --ej-accent: #c9a84c;
+    --ej-phone-frame: #1a1008;
+  "
+  id="explanatory-journey-template--21539786522839__explanatory_journey"
+  data-explanatory-journey
+>
+  <div class="explanatory-journey__header"><p class="explanatory-journey__eyebrow">HOW IT WORKS</p><h2 class="explanatory-journey__title">From download to delivery in four steps.</h2></div>
+
+  <div class="explanatory-journey__inner">
+    <div class="explanatory-journey__phone-wrap">
+      <div class="explanatory-journey__phone" data-tilt data-tilt-max="4">
+        <div class="explanatory-journey__phone-screen"><div
+              class="explanatory-journey__phone-step is-active"
+              data-step-index="0"
+              data-overlay="appStore"
+            ><img
+                  src="journey-step-1.webp"
+                  alt="Get the app"
+                  loading="lazy"
+                  decoding="async"
+                  width="540"
+                  height="1170"
+                ><span class="ej-overlay ej-pulse-ring" style="--ring-x: 70%; --ring-y: 38%; --ring-color: #0A84FF; --ring-size: 70px;" aria-hidden="true">
+                    <span class="ej-pulse-ring__circle"></span>
+                    <span class="ej-pulse-ring__circle ej-pulse-ring__circle--delay"></span>
+                  </span>
+                  <span class="ej-overlay ej-floating-badge" style="--badge-x: 32%; --badge-y: 28%;" aria-hidden="true">
+                    <span class="ej-badge-star">★</span>
+                    <span class="ej-badge-num">4.8</span>
+                    <span class="ej-badge-dot">·</span>
+                    <span class="ej-badge-sub">783K</span>
+                  </span></div><div
+              class="explanatory-journey__phone-step"
+              data-step-index="1"
+              data-overlay="beautyBlitz"
+            ><img
+                  src="journey-step-2.webp"
+                  alt="Find our stores"
+                  loading="lazy"
+                  decoding="async"
+                  width="540"
+                  height="1170"
+                ><span class="ej-overlay ej-floating-badge" style="--badge-x: 12%; --badge-y: 50%;" aria-hidden="true">
+                    <span class="ej-badge-big">335.8K</span>
+                    <span class="ej-badge-sub-cap">FOLLOWERS</span>
+                  </span>
+                  <span class="ej-overlay ej-pulse-ring" style="--ring-x: 50%; --ring-y: 72%; --ring-color: #F5C842; --ring-size: 80px;" aria-hidden="true">
+                    <span class="ej-pulse-ring__circle"></span>
+                    <span class="ej-pulse-ring__circle ej-pulse-ring__circle--delay"></span>
+                  </span></div><div
+              class="explanatory-journey__phone-step"
+              data-step-index="2"
+              data-overlay="liveShow"
+            ><img
+                  src="journey-step-3.webp"
+                  alt="Join the live"
+                  loading="lazy"
+                  decoding="async"
+                  width="540"
+                  height="1170"
+                ><span class="ej-overlay ej-live-badge" style="--badge-x: 8%; --badge-y: 10%;" aria-hidden="true">
+                    <span class="ej-live-badge__dot"></span>
+                    LIVE · 283
+                  </span>
+                  <span class="ej-overlay ej-price-tag" style="--badge-x: 56%; --badge-y: 70%;" aria-hidden="true">
+                    <span class="ej-price-tag__price">$12</span>
+                    <span class="ej-price-tag__suffix">WIN</span>
+                  </span></div><div
+              class="explanatory-journey__phone-step"
+              data-step-index="3"
+              data-overlay="goodbyeInventory"
+            ><img
+                  src="journey-step-4.webp"
+                  alt="Win, receive, resell"
+                  loading="lazy"
+                  decoding="async"
+                  width="540"
+                  height="1170"
+                ><span class="ej-overlay ej-trust-seal" style="--badge-x: 56%; --badge-y: 32%;" aria-hidden="true">
+                    <span class="ej-trust-seal__num">5.0</span>
+                    <span class="ej-trust-seal__count">9.6K</span>
+                    <span class="ej-trust-seal__label">REVIEWS</span>
+                  </span>
+                  <span class="ej-overlay ej-pulse-ring" style="--ring-x: 50%; --ring-y: 64%; --ring-color: #F5C842; --ring-size: 80px;" aria-hidden="true">
+                    <span class="ej-pulse-ring__circle"></span>
+                    <span class="ej-pulse-ring__circle ej-pulse-ring__circle--delay"></span>
+                  </span></div></div>
+        <div class="explanatory-journey__phone-notch" aria-hidden="true"></div>
+      </div>
+      <div class="explanatory-journey__dots" aria-hidden="true"><span
+            class="explanatory-journey__dot is-active"
+            data-dot-index="0"
+          ></span><span
+            class="explanatory-journey__dot"
+            data-dot-index="1"
+          ></span><span
+            class="explanatory-journey__dot"
+            data-dot-index="2"
+          ></span><span
+            class="explanatory-journey__dot"
+            data-dot-index="3"
+          ></span></div>
+    </div>
+
+    <div class="explanatory-journey__steps"><article
+          class="explanatory-journey__step"
+          data-step-index="0"
+          
+        ><div class="explanatory-journey__step-thumb" aria-hidden="true"><img
+                src="journey-step-1.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="540"
+                height="1170"
+              ></div>
+          <div class="explanatory-journey__step-number">
+            01
+          </div>
+          <div class="explanatory-journey__step-body"><p class="explanatory-journey__step-eyebrow">STEP ONE</p><h3 class="explanatory-journey__step-title">Get the app</h3><p class="explanatory-journey__step-description">Download Whatnot. Find @goodbyeinventory and @beautyblitzwholesale.</p><div class="explanatory-journey__step-stat">
+                <strong>Free</strong>
+                <span>to download</span>
+              </div></div>
+        </article><article
+          class="explanatory-journey__step"
+          data-step-index="1"
+          
+        ><div class="explanatory-journey__step-thumb" aria-hidden="true"><img
+                src="journey-step-2.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="540"
+                height="1170"
+              ></div>
+          <div class="explanatory-journey__step-number">
+            02
+          </div>
+          <div class="explanatory-journey__step-body"><p class="explanatory-journey__step-eyebrow">STEP TWO</p><h3 class="explanatory-journey__step-title">Find our stores</h3><p class="explanatory-journey__step-description">Two channels, hundreds of weekly drops. Live and on-demand.</p><div class="explanatory-journey__step-stat">
+                <strong>5.0 ★</strong>
+                <span>average rating</span>
+              </div></div>
+        </article><article
+          class="explanatory-journey__step"
+          data-step-index="2"
+          
+        ><div class="explanatory-journey__step-thumb" aria-hidden="true"><img
+                src="journey-step-3.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="540"
+                height="1170"
+              ></div>
+          <div class="explanatory-journey__step-number">
+            03
+          </div>
+          <div class="explanatory-journey__step-body"><p class="explanatory-journey__step-eyebrow">STEP THREE</p><h3 class="explanatory-journey__step-title">Join the live</h3><p class="explanatory-journey__step-description">Real-time auctions on premium beauty. Real interaction with the team.</p><div class="explanatory-journey__step-stat">
+                <strong>2,400+</strong>
+                <span>drops per week</span>
+              </div></div>
+        </article><article
+          class="explanatory-journey__step"
+          data-step-index="3"
+          
+        ><div class="explanatory-journey__step-thumb" aria-hidden="true"><img
+                src="journey-step-4.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="540"
+                height="1170"
+              ></div>
+          <div class="explanatory-journey__step-number">
+            04
+          </div>
+          <div class="explanatory-journey__step-body"><p class="explanatory-journey__step-eyebrow">STEP FOUR</p><h3 class="explanatory-journey__step-title">Win, receive, resell</h3><p class="explanatory-journey__step-description">Authenticated product, ships within 48h. Your margins, sorted.</p><div class="explanatory-journey__step-stat">
+                <strong>48h</strong>
+                <span>shipping</span>
+              </div></div>
+        </article></div>
+  </div>
+</section>
+
+
+
+
+
+
+
+</section><section id="shopify-section-template--21539786522839__live_schedule" class="shopify-section section-live-schedule"><section
+  class="live-schedule"
+  style="
+    --ls-bg: #fafaf8;
+    --ls-card: #ffffff;
+    --ls-text: #1a1008;
+    --ls-accent: #c9a84c;
+  "
+  id="live-schedule-template--21539786522839__live_schedule"
+>
+  <div class="live-schedule__inner"><header class="live-schedule__header"><p class="live-schedule__eyebrow">CATCH US LIVE</p><h2 class="live-schedule__title">Two channels. Hundreds of weekly drops.</h2><p class="live-schedule__subtitle">Live and on-demand on Whatnot. Real beauty, real prices, real interaction.</p></header><div class="live-schedule__cards live-schedule__cards--cols-2"><article
+          class="live-schedule__card"
+          data-tilt
+          data-tilt-max="4"
+          data-shine
+          data-shine-color="#c9a84c1A"
+          data-shine-blend="multiply"
+          data-enter
+          data-enter-from="up"
+          data-enter-delay="0"
+          data-enter-distance="30"
+          style="background: #ffffff;"
+          
+        >
+          <div class="live-schedule__card-header"><img
+                class="live-schedule__channel-logo"
+                src="logo-goodbye-inventory.png"
+                alt="Goodbye Inventory"
+                loading="lazy"
+                decoding="async"
+                width="60"
+                height="60"
+              ><div class="live-schedule__channel-meta">
+              <h3 class="live-schedule__channel-name">Goodbye Inventory</h3>
+              <div class="live-schedule__channel-handle">@goodbyeinventory</div><div class="live-schedule__channel-rating"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><span>5.0 · 9.6K reviews</span>
+                </div><div class="live-schedule__channel-followers">45K followers</div></div></div>
+
+          <div class="live-schedule__schedule" role="list"><div class="live-schedule__row" role="listitem" data-enter data-enter-from="left" data-enter-delay="400" data-enter-distance="12">
+                  <span class="live-schedule__row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                  <span class="live-schedule__row-day">Mon · Wed · Fri</span>
+                  <span class="live-schedule__row-time">10 AM EST</span>
+                </div><div class="live-schedule__row" role="listitem" data-enter data-enter-from="left" data-enter-delay="500" data-enter-distance="12">
+                  <span class="live-schedule__row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/><polyline points="8 6 12 2 16 6"/></svg></span>
+                  <span class="live-schedule__row-day">Tue · Thu</span>
+                  <span class="live-schedule__row-time">6 PM EST</span>
+                </div><div class="live-schedule__row" role="listitem" data-enter data-enter-from="left" data-enter-delay="600" data-enter-distance="12">
+                  <span class="live-schedule__row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                  <span class="live-schedule__row-day">Sat</span>
+                  <span class="live-schedule__row-time">9 PM EST</span>
+                </div></div><a
+              href="https://whatnot.com/user/goodbyeinventory"
+              class="live-schedule__watch"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Watch on Whatnot
+            </a></article><article
+          class="live-schedule__card"
+          data-tilt
+          data-tilt-max="4"
+          data-shine
+          data-shine-color="#c9a84c1A"
+          data-shine-blend="multiply"
+          data-enter
+          data-enter-from="up"
+          data-enter-delay="150"
+          data-enter-distance="30"
+          style="background: #ffffff;"
+          
+        >
+          <div class="live-schedule__card-header"><img
+                class="live-schedule__channel-logo"
+                src="logo-beauty-blitz.jpg"
+                alt="Beauty Blitz Wholesale"
+                loading="lazy"
+                decoding="async"
+                width="60"
+                height="60"
+              ><div class="live-schedule__channel-meta">
+              <h3 class="live-schedule__channel-name">Beauty Blitz Wholesale</h3>
+              <div class="live-schedule__channel-handle">@beautyblitzwholesale</div><div class="live-schedule__channel-rating"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg><span>4.9 · 137.6K reviews</span>
+                </div><div class="live-schedule__channel-followers">335.8K followers</div></div></div>
+
+          <div class="live-schedule__schedule" role="list"><div class="live-schedule__row" role="listitem" data-enter data-enter-from="left" data-enter-delay="550" data-enter-distance="12">
+                  <span class="live-schedule__row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                  <span class="live-schedule__row-day">Mon — Fri</span>
+                  <span class="live-schedule__row-time">11 AM EST</span>
+                </div><div class="live-schedule__row" role="listitem" data-enter data-enter-from="left" data-enter-delay="650" data-enter-distance="12">
+                  <span class="live-schedule__row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                  <span class="live-schedule__row-day">Mon — Fri</span>
+                  <span class="live-schedule__row-time">8 PM EST</span>
+                </div><div class="live-schedule__row" role="listitem" data-enter data-enter-from="left" data-enter-delay="750" data-enter-distance="12">
+                  <span class="live-schedule__row-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+                  <span class="live-schedule__row-day">Sat · Sun</span>
+                  <span class="live-schedule__row-time">2 PM EST</span>
+                </div></div><a
+              href="https://whatnot.com/user/beautyblitzwholesale"
+              class="live-schedule__watch"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Watch on Whatnot
+            </a></article></div>
+  </div>
+</section>
+
+
+
+
+
+
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><span class="logo">BrandYD</span><p>The U.S. distributor and brand partner of Euphoria, BYNETA, Frouge, Ruby Rose, NEQI and House of Thêom. We bring the world's most-loved beauty brands to American shelves and screens.</p></div>
+      <div><h5>Shop</h5><ul><li><a href="/#shop">BYNETA</a></li><li><a href="/#shop">Frouge</a></li><li><a href="/#shop">Euphoria</a></li><li><a href="/#shop">Ruby Rose</a></li><li><a href="/#shop">NEQI</a></li><li><a href="/#shop">House of Thêom</a></li></ul></div>
+      <div><h5>Live on Whatnot</h5><ul><li><a href="https://whatnot.com/user/goodbyeinventory" target="_blank" rel="noopener noreferrer">Goodbye Inventory</a></li><li><a href="https://whatnot.com/user/beautyblitzwholesale" target="_blank" rel="noopener noreferrer">Beauty Blitz Wholesale</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="/#partner">About BrandYD</a></li><li><a href="/#partner">Wholesale</a></li><li><a href="/#partner">Brand partnerships</a></li><li><a href="/#partner">Contact</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 BrandYD. All rights reserved.</span><span>Florida, United States</span></div>
+  </div>
+</footer>
+
+<script>
+
+(function(){
+  var t=Array(8).fill('<span>Free U.S. shipping on orders over $50</span><span>Official distributor of Euphoria · BYNETA · Frouge · Ruby Rose · NEQI · House of Thêom</span>').join('');
+  document.getElementById('annT').innerHTML=t+t;
+  var h=document.getElementById('hdr');
+  addEventListener('scroll',function(){h.classList.toggle('sc',scrollY>10)},{passive:true});
+  document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.toggle('menu',b.getAttribute('data-menu')==='open')})});
+})();
+
+(function () {
+    // MouseTextEffect — mouse-tracked glow on the LIVE strip.
+    // Ports the spirit of MouseTextEffect.tsx (30 shadow copies) using a single
+    // bright duplicate revealed by a radial mask that follows the cursor.
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
+    const wire = (root) => {
+      const strips = root.querySelectorAll('[data-mouse-glow]');
+      strips.forEach((strip) => {
+        if (strip.__gbiGlowWired) return;
+        strip.__gbiGlowWired = true;
+
+        let ticking = false;
+        let cx = 0, cy = 0;
+        const update = () => {
+          ticking = false;
+          strip.style.setProperty('--gx', cx + 'px');
+          strip.style.setProperty('--gy', cy + 'px');
+        };
+
+        const onMove = (e) => {
+          const rect = strip.getBoundingClientRect();
+          cx = e.clientX - rect.left;
+          cy = e.clientY - rect.top;
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        };
+
+        const onLeave = () => {
+          // Park gradient off-screen so glow fades out
+          strip.style.setProperty('--gx', '-9999px');
+          strip.style.setProperty('--gy', '-9999px');
+        };
+
+        // Listen on the parent info panel for a larger interactive area
+        const parent = strip.closest('.whatnot-hero__info') || strip;
+        parent.addEventListener('mousemove', onMove, { passive: true });
+        parent.addEventListener('mouseleave', onLeave, { passive: true });
+        onLeave();
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => wire(document));
+    } else {
+      wire(document);
+    }
+    document.addEventListener('shopify:section:load', (e) => wire(e.target));
+  })();
+(function () {
+    var section = document.getElementById('explanatory-journey-template--21539786522839__explanatory_journey');
+    if (!section) return;
+    var steps = section.querySelectorAll('.explanatory-journey__step');
+    var phoneSteps = section.querySelectorAll('.explanatory-journey__phone-step');
+    var dots = section.querySelectorAll('.explanatory-journey__dot');
+    if (!steps.length || !phoneSteps.length) return;
+
+    function setActive(index) {
+      steps.forEach(function (s, i) { s.classList.toggle('is-active', i === index); });
+      phoneSteps.forEach(function (s, i) { s.classList.toggle('is-active', i === index); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); });
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = parseInt(entry.target.getAttribute('data-step-index'), 10);
+          if (!isNaN(idx)) setActive(idx);
+        }
+      });
+    }, { rootMargin: '-30% 0px -50% 0px', threshold: 0 });
+
+    steps.forEach(function (step) { observer.observe(step); });
+
+    // Default first as active on load
+    setActive(0);
+  })();
+(function(){"use strict";const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,isTouch=matchMedia("(hover: none)").matches;if(reduceMotion||isTouch)return;function attach(el){const max=parseFloat(el.dataset.tiltMax)||8;let rafScheduled=!1,nextX=0,nextY=0;function apply(){rafScheduled=!1,el.style.transform=`perspective(1000px) rotateX(${nextY.toFixed(2)}deg) rotateY(${nextX.toFixed(2)}deg)`}function onMove(e){const rect=el.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width,py=(e.clientY-rect.top)/rect.height;nextX=(px-.5)*2*max,nextY=-((py-.5)*2*max),rafScheduled||(rafScheduled=!0,requestAnimationFrame(apply))}function onLeave(){nextX=0,nextY=0,rafScheduled||(rafScheduled=!0,requestAnimationFrame(apply))}el.addEventListener("mousemove",onMove),el.addEventListener("mouseleave",onLeave)}function init(root){(root||document).querySelectorAll("[data-tilt]:not([data-tilt-init])").forEach(el=>{el.setAttribute("data-tilt-init",""),attach(el)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>init()):init(),window.GBI=window.GBI||{},window.GBI.tilt={init}})();
+(function(){"use strict";const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,FROM_TRANSFORMS={up:d=>`translateY(${d}px)`,down:d=>`translateY(-${d}px)`,left:d=>`translateX(${d}px)`,right:d=>`translateX(-${d}px)`,scale:()=>"scale(0.95)",overshoot:d=>`translateY(${d}px) scale(0.95)`},EASINGS={up:"cubic-bezier(0.16, 1, 0.3, 1)",down:"cubic-bezier(0.16, 1, 0.3, 1)",left:"cubic-bezier(0.16, 1, 0.3, 1)",right:"cubic-bezier(0.16, 1, 0.3, 1)",scale:"cubic-bezier(0.16, 1, 0.3, 1)",overshoot:"cubic-bezier(0.34, 1.56, 0.64, 1)"};function prep(el){if(reduceMotion){el.style.opacity="1",el.style.transform="none",el.setAttribute("data-entered","");return}const from=el.getAttribute("data-enter-from")||"up",distance=parseFloat(el.getAttribute("data-enter-distance"))||20,duration=parseFloat(el.getAttribute("data-enter-duration"))||700,delay=parseFloat(el.getAttribute("data-enter-delay"))||0,easing=EASINGS[from]||EASINGS.up,transform=(FROM_TRANSFORMS[from]||FROM_TRANSFORMS.up)(distance);el.style.opacity="0",el.style.transform=transform,el.style.transition=`opacity ${duration}ms ${easing} ${delay}ms, transform ${duration}ms ${easing} ${delay}ms`,el.style.willChange="opacity, transform"}function reveal(el){reduceMotion||requestAnimationFrame(()=>{el.style.opacity="1",el.style.transform="none",el.setAttribute("data-entered","");const total=(parseFloat(el.getAttribute("data-enter-delay"))||0)+(parseFloat(el.getAttribute("data-enter-duration"))||700);setTimeout(()=>{el.style.willChange=""},total+60)})}function init(root){const elements=(root||document).querySelectorAll("[data-enter]:not([data-entered])");if(!elements.length||(elements.forEach(prep),reduceMotion))return;const fold=window.innerHeight,deferred=[];if(elements.forEach(el=>{el.getBoundingClientRect().top<fold?reveal(el):deferred.push(el)}),deferred.length===0)return;if(!("IntersectionObserver"in window)){deferred.forEach(reveal);return}const io=new IntersectionObserver((entries,obs)=>{entries.forEach(entry=>{entry.isIntersecting&&(reveal(entry.target),obs.unobserve(entry.target))})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});deferred.forEach(el=>io.observe(el))}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>init()):init(),document.addEventListener("shopify:section:load",e=>init(e.target)),window.GBI=window.GBI||{},window.GBI.entrance={init}})();
+(function(){"use strict";const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches,isTouch=matchMedia("(hover: none)").matches;if(reduceMotion||isTouch)return;function attach(el){const color=el.getAttribute("data-shine-color")||"rgba(255,255,255,0.15)",size=el.getAttribute("data-shine-size")||"50",blend=el.getAttribute("data-shine-blend")||"overlay",overlay=document.createElement("div");overlay.className="gbi-shine-overlay",overlay.style.cssText=`
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: ${blend};
+      transition: opacity 400ms ease;
+      will-change: opacity, background;
+      border-radius: inherit;
+    `,el.appendChild(overlay);let rafScheduled=!1,nextX=50,nextY=50;function apply(){rafScheduled=!1,overlay.style.background=`radial-gradient(circle at ${nextX}% ${nextY}%, ${color} 0%, transparent ${size}%)`}function onMove(e){const r=el.getBoundingClientRect();nextX=(e.clientX-r.left)/r.width*100,nextY=(e.clientY-r.top)/r.height*100,rafScheduled||(rafScheduled=!0,requestAnimationFrame(apply))}el.addEventListener("mouseenter",()=>{overlay.style.opacity="1"}),el.addEventListener("mousemove",onMove),el.addEventListener("mouseleave",()=>{overlay.style.opacity="0"})}function init(root){(root||document).querySelectorAll("[data-shine]:not([data-shine-init])").forEach(el=>{el.setAttribute("data-shine-init",""),attach(el)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>init()):init(),document.addEventListener("shopify:section:load",e=>init(e.target)),window.GBI=window.GBI||{},window.GBI.shine={init}})();
+
+(function(){
+  var els=document.querySelectorAll('[data-counter]');
+  function fin(el){el.textContent=(el.getAttribute('data-counter-prefix')||'')+el.getAttribute('data-counter')+(el.getAttribute('data-counter-suffix')||'')}
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){els.forEach(fin);return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(en){
+    if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
+    var raw=el.getAttribute('data-counter')||'',target=parseFloat(raw);
+    if(!isFinite(target)){fin(el);return}
+    var pre=el.getAttribute('data-counter-prefix')||'',suf=el.getAttribute('data-counter-suffix')||'';
+    var m=raw.match(/\.([0-9]+)/),dec=m?m[1].length:0,start=null;
+    function fmt(n){return dec>0?n.toFixed(dec):String(Math.round(n))}
+    function step(ts){start||(start=ts);var p=Math.min((ts-start)/1200,1),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(target*e)+suf;if(p<1)requestAnimationFrame(step);else fin(el)}
+    requestAnimationFrame(step);
+    setTimeout(function(){fin(el)},2500);
+  })},{threshold:.3});
+  els.forEach(function(el){io.observe(el)});
+})();
+
+</script>
+</body>
+</html>
